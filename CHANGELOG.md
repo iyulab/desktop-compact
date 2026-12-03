@@ -7,6 +7,8 @@ release may change the API). Releases up to 0.8.2 are recorded in the git histor
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-04
+
 ### Added
 
 - `dc-dialog` `closedby` — what the person can close it with, as the HTML attribute of the same name: `any` (default,
