@@ -48,6 +48,14 @@ export class DcDialog extends LitElement {
   @property({ reflect: true })
   placement: 'center' | 'end' = 'center'
 
+  /**
+   * What the person can close it with, as the HTML `closedby` attribute: `any` (default) — Escape and a click on the
+   * backdrop; `closerequest` — Escape only; `none` — neither, so it closes only when `open` is set false (a dialog that
+   * reports work in progress and offers its own way out). Kept on browsers that do not know the attribute too.
+   */
+  @property({ reflect: true })
+  closedby: 'any' | 'closerequest' | 'none' = 'any'
+
   @query('dialog')
   private _inner!: HTMLDialogElement
 
@@ -88,9 +96,13 @@ export class DcDialog extends LitElement {
   }
 
   private _handleClick(event: MouseEvent): void {
-    if (event.target === this._inner) {
+    if (event.target === this._inner && this.closedby === 'any') {
       this._inner.close()
     }
+  }
+
+  private _handleCancel(event: Event): void {
+    if (this.closedby === 'none') event.preventDefault()
   }
 
   private _syncClosed(): void {
@@ -103,7 +115,9 @@ export class DcDialog extends LitElement {
     return html`
       <dialog
         aria-label=${ifDefined(this.ariaLabel ?? undefined)}
+        closedby=${this.closedby}
         @click=${this._handleClick}
+        @cancel=${this._handleCancel}
         @close=${this._syncClosed}
         part="dialog"
       >

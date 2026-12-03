@@ -7,6 +7,13 @@ release may change the API). Releases up to 0.8.2 are recorded in the git histor
 
 ## [Unreleased]
 
+### Added
+
+- `dc-dialog` `closedby` — what the person can close it with, as the HTML attribute of the same name: `any` (default,
+  as before) — Escape and a click on the backdrop; `closerequest` — Escape only; `none` — neither, so it closes only
+  when `open` is set false. For a dialog that reports work in progress and offers its own way out. Kept on browsers
+  that do not know the attribute (Escape is refused through the dialog's `cancel` event).
+
 ### Changed
 
 - README: no longer says docking panels belong in `desktop-patterns` — neither package has them.
