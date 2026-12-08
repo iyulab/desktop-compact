@@ -50,6 +50,50 @@ describe('dc-dialog', () => {
     expect(el.open).to.be.false
   })
 
+  it('stays open on a backdrop click and on Escape with closedby="none", closing only when told', async () => {
+    const el = await fixture<DcDialog>(html`<dc-dialog closedby="none">Content</dc-dialog>`)
+    el.open = true
+    await el.updateComplete
+    const inner = el.shadowRoot!.querySelector('dialog')!
+    inner.dispatchEvent(new MouseEvent('click'))
+    const cancel = new Event('cancel', { cancelable: true })
+    inner.dispatchEvent(cancel)
+    await el.updateComplete
+    expect(cancel.defaultPrevented).to.be.true
+    expect(inner.open).to.be.true
+    expect(el.open).to.be.true
+    el.open = false
+    await el.updateComplete
+    expect(inner.open).to.be.false
+  })
+
+  it('takes Escape but not a backdrop click with closedby="closerequest"', async () => {
+    const el = await fixture<DcDialog>(html`<dc-dialog closedby="closerequest">Content</dc-dialog>`)
+    el.open = true
+    await el.updateComplete
+    const inner = el.shadowRoot!.querySelector('dialog')!
+    inner.dispatchEvent(new MouseEvent('click'))
+    await el.updateComplete
+    expect(el.open).to.be.true
+    const cancel = new Event('cancel', { cancelable: true })
+    inner.dispatchEvent(cancel)
+    expect(cancel.defaultPrevented).to.be.false
+  })
+
+  it('lets Escape through by default and hands closedby to the internal dialog', async () => {
+    const el = await fixture<DcDialog>(html`<dc-dialog>Content</dc-dialog>`)
+    el.open = true
+    await el.updateComplete
+    const inner = el.shadowRoot!.querySelector('dialog')!
+    expect(inner.getAttribute('closedby')).to.equal('any')
+    const cancel = new Event('cancel', { cancelable: true })
+    inner.dispatchEvent(cancel)
+    expect(cancel.defaultPrevented).to.be.false
+    el.closedby = 'none'
+    await el.updateComplete
+    expect(inner.getAttribute('closedby')).to.equal('none')
+  })
+
   it('forwards a host aria-label onto the internal dialog', async () => {
     const el = await fixture<DcDialog>(html`<dc-dialog aria-label="Settings">Content</dc-dialog>`)
     const inner = el.shadowRoot!.querySelector('dialog')!

@@ -17,7 +17,6 @@ release may change the API). Releases up to 0.8.2 are recorded in the git histor
   sets `--dc-color-border`, controls no longer follow it:** set `--dc-color-border-control` too (set it to your
   border colour to keep the previous look). An app that sets `--dc-control-border` keeps its colour on every
   control (see Fixed below for the ones it reaches now).
-- README: no longer says docking panels belong in `desktop-patterns` — neither package has them.
 
 ### Fixed
 
@@ -29,6 +28,19 @@ release may change the API). Releases up to 0.8.2 are recorded in the git histor
 - `dc-select` no longer cuts off the bottom of its text. Its height is fixed, and the vertical padding left
   less than one line of it — by about a pixel at the default 13px, more with a larger `--dc-font-size-md`,
   where a «y» read as a «v». The padding is horizontal only now; the height is unchanged.
+
+## [0.17.0] - 2026-12-04
+
+### Added
+
+- `dc-dialog` `closedby` — what the person can close it with, as the HTML attribute of the same name: `any` (default,
+  as before) — Escape and a click on the backdrop; `closerequest` — Escape only; `none` — neither, so it closes only
+  when `open` is set false. For a dialog that reports work in progress and offers its own way out. Kept on browsers
+  that do not know the attribute (Escape is refused through the dialog's `cancel` event).
+
+### Changed
+
+- README: no longer says docking panels belong in `desktop-patterns` — neither package has them.
 
 ## [0.16.0] - 2026-10-24
 
