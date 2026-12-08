@@ -7,6 +7,8 @@ release may change the API). Releases up to 0.8.2 are recorded in the git histor
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-08
+
 ### Changed
 
 - Controls are outlined with a new colour, `--dc-color-border-control` (light `#87878f`, dark `#74757d`),
